@@ -14,7 +14,7 @@ public class Spawn : MonoBehaviour
 
     private void Update()
     {
-        if (PlayerController.instance.gameStarted)
+        if (PlayerController.instance.gameStarted && !GameOver.instance.IsGameOver)
         {
             timer -= Time.deltaTime;
             if (timer <= 0f)

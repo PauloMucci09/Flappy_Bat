@@ -1,22 +1,34 @@
-using TMPro;
 using UnityEngine;
+using TMPro;
 
 public class Score : MonoBehaviour
 {
+
     private float score = 0f;
     [SerializeField] private TextMeshProUGUI scoreText;
 
-    //Aumentar a dificuldade 
+    //Aumentar a dificuldade
     private int level = 1;
     private float proximoLevel = 10f;
 
-    private void Update()
+
+    public GameObject background;
+    public Material[] backgroundMaterials;
+    private int ultimoLevel = 1;
+
+    void Update()
     {
-       if(PlayerController.instance.gameStarted)
+        if (PlayerController.instance.gameStarted && !GameOver.instance.IsGameOver)
         {
             sistemaPontos();
-        }
 
+
+            if (level > ultimoLevel)
+            {
+                TrocarBackground();
+                ultimoLevel = level;
+            }
+        }
 
     }
 
@@ -24,7 +36,6 @@ public class Score : MonoBehaviour
     {
         score += Time.deltaTime;
         scoreText.text = "Score: " + Mathf.FloorToInt(score).ToString();
-
     }
 
     public int GanhaLevel()
@@ -37,9 +48,16 @@ public class Score : MonoBehaviour
         return level;
     }
 
-
-    
+    private void TrocarBackground()
+    {
+        if (backgroundMaterials.Length > (level - 1))
+        {
+            background.GetComponent<Renderer>().material =
+                backgroundMaterials[level - 1];
+        }
+    }
 
 
 
 }
+
